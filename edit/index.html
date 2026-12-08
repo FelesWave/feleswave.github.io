@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src *; media-src * data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Site editor · FelesWave</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/font-awesome.min.css">
+  <link rel="stylesheet" href="vendor/grapes.min.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header id="topbar" role="banner">
+    <div class="brand"><span aria-hidden="true">Ⓐ</span> Site editor</div>
+
+    <div class="group" role="group" aria-label="Page">
+      <label for="page-select" class="sr-only">Page</label>
+      <select id="page-select" title="Choose which page to edit"></select>
+      <button type="button" id="btn-newpage" title="Create a new page">+ New page</button>
+    </div>
+
+    <div class="group" role="group" aria-label="Preview size">
+      <button type="button" class="dev active" data-device="Desktop" title="Desktop view" aria-label="Desktop view"><i class="fa fa-desktop" aria-hidden="true"></i></button>
+      <button type="button" class="dev" data-device="Tablet" title="Tablet view" aria-label="Tablet view"><i class="fa fa-tablet" aria-hidden="true"></i></button>
+      <button type="button" class="dev" data-device="Mobile portrait" title="Mobile view" aria-label="Mobile view"><i class="fa fa-mobile" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="group" role="group" aria-label="Tools">
+      <button type="button" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i class="fa fa-undo" aria-hidden="true"></i></button>
+      <button type="button" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo"><i class="fa fa-repeat" aria-hidden="true"></i></button>
+      <button type="button" id="btn-outlines" class="active" title="Show or hide element outlines" aria-label="Toggle outlines" aria-pressed="true"><i class="fa fa-square-o" aria-hidden="true"></i></button>
+      <button type="button" id="btn-preview" title="Preview without editing handles" aria-label="Preview"><i class="fa fa-eye" aria-hidden="true"></i></button>
+      <button type="button" id="btn-code" title="View or edit the code" aria-label="Code view"><i class="fa fa-code" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="spacer"></div>
+    <span id="dirty" class="dirty" role="status" aria-live="polite"></span>
+
+    <div class="group" role="group" aria-label="Save and publish">
+      <button type="button" id="btn-draft" title="Save a draft in this browser only">Save draft</button>
+      <button type="button" id="btn-revert" title="Throw away changes and reload the live page">Revert to live</button>
+      <button type="button" id="btn-settings" title="GitHub token settings">Settings</button>
+      <button type="button" id="btn-help" title="How this editor works">Help</button>
+      <button type="button" id="btn-publish" class="primary" title="Save changes to the live site">Publish</button>
+    </div>
+  </header>
+
+  <p id="smallscreen-note" class="note" hidden>This editor is built for a desktop-size screen. It still works here, but the panels are cramped. For the best experience, use a laptop or desktop.</p>
+
+  <main id="app">
+    <aside id="left" aria-label="Insert and layers">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-pane="blocks" aria-selected="true">Insert</button>
+        <button type="button" role="tab" class="tab" data-pane="layers" aria-selected="false">Layers</button>
+      </div>
+      <div id="blocks" class="pane active"></div>
+      <div id="layers" class="pane"></div>
+    </aside>
+
+    <section id="center" aria-label="Page canvas">
+      <div id="gjs"></div>
+      <div id="loading" class="loading">Loading the live page…</div>
+    </section>
+
+    <aside id="right" aria-label="Style and settings">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-pane="styles" aria-selected="true">Style</button>
+        <button type="button" role="tab" class="tab" data-pane="traits" aria-selected="false">Settings</button>
+      </div>
+      <div id="styles" class="pane active">
+        <p class="hint" id="styles-hint">Click something on the page to style it.</p>
+        <div id="selectors"></div>
+        <div id="style-sectors"></div>
+      </div>
+      <div id="traits" class="pane">
+        <p class="hint">Click an element to see its link, image text and other settings.</p>
+        <div id="trait-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="statusbar" role="status" aria-live="polite"><span id="status">Starting…</span></div>
+  <button type="button" id="exit-preview" hidden>Exit preview</button>
+
+  <dialog id="dlg-ask" aria-labelledby="ask-title">
+    <form method="dialog">
+      <h2 id="ask-title"></h2>
+      <div id="ask-body"></div>
+      <div class="actions" id="ask-actions"></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings" aria-labelledby="settings-title">
+    <form method="dialog" id="form-settings">
+      <h2 id="settings-title">Settings: GitHub token</h2>
+      <p>To publish, paste a GitHub <strong>fine-grained personal access token</strong> that can only edit <code>FelesWave/feleswave.github.io</code>. It is kept only in this browser (localStorage) and is only ever sent to <code>api.github.com</code>.</p>
+      <p id="token-state" class="state"></p>
+      <label for="token-input">Token</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <p id="token-result" class="state" role="status"></p>
+      <p class="small">This editor page is public, but it cannot change anything without your token. Only paste the token on a computer you trust, and use <em>Forget token</em> when you are done on a shared one.</p>
+      <p class="small"><a href="#" id="settings-to-help">How do I create the token?</a></p>
+      <div class="actions">
+        <button type="button" id="token-save" class="primary">Save token</button>
+        <button type="button" id="token-check">Check token</button>
+        <button type="button" id="token-forget">Forget token</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-newpage" aria-labelledby="newpage-title">
+    <form method="dialog" id="form-newpage">
+      <h2 id="newpage-title">New page</h2>
+      <label for="np-title">Page title</label>
+      <input id="np-title" type="text" autocomplete="off" placeholder="About">
+      <label for="np-file">File name</label>
+      <input id="np-file" type="text" autocomplete="off" placeholder="about">
+      <p class="small">The page will be published as <code id="np-preview">about.html</code> and appear at <code id="np-url"></code>. It uses the same head, icons and stylesheet as the home page. Add a link to it from another page with a button block.</p>
+      <p id="np-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="primary">Create page</button>
+        <button type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-publish" aria-labelledby="publish-title">
+    <form method="dialog" id="form-publish">
+      <h2 id="publish-title">Publish to the live site</h2>
+      <div id="publish-body"></div>
+      <label for="commit-msg" id="commit-label">Commit message</label>
+      <input id="commit-msg" type="text" autocomplete="off">
+      <ul id="publish-log" class="log" aria-live="polite"></ul>
+      <div id="publish-result" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="publish-go" class="primary">Publish now</button>
+        <button type="button" data-close id="publish-close">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-code" aria-labelledby="code-title" class="wide">
+    <form method="dialog">
+      <h2 id="code-title">Code</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-code="body" aria-selected="true">Page body (HTML)</button>
+        <button type="button" role="tab" class="tab" data-code="full" aria-selected="false">Full page file</button>
+        <button type="button" role="tab" class="tab" data-code="basecss" aria-selected="false">Site CSS (style.css)</button>
+        <button type="button" role="tab" class="tab" data-code="editorcss" aria-selected="false">Editor styles</button>
+      </div>
+      <p id="code-hint" class="small"></p>
+      <textarea id="code-text" spellcheck="false" aria-label="Code"></textarea>
+      <div class="actions">
+        <button type="button" id="code-apply" class="primary">Apply</button>
+        <button type="button" id="code-copy">Copy</button>
+        <button type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-help" aria-labelledby="help-title" class="wide">
+    <form method="dialog">
+      <h2 id="help-title">How this editor works</h2>
+      <div class="help-body">
+        <h3>Editing</h3>
+        <ul>
+          <li><strong>Add things:</strong> drag a block from <em>Insert</em> onto the page: headings, text, images, buttons (including the gold-outline link button), columns, dividers, spacers, videos and embeds.</li>
+          <li><strong>Edit text:</strong> double-click text to type. A small toolbar appears for bold, italic, underline and links.</li>
+          <li><strong>Style:</strong> click an element, then use <em>Style</em> for size, spacing, color, fonts, borders. <em>Settings</em> holds links, image descriptions and similar. Styles apply to the one element you picked.</li>
+          <li><strong>Layers</strong> shows the page as a tree. Drag to reorder, click the eye to hide.</li>
+          <li><strong>Preview sizes</strong> (desktop, tablet, mobile) show the page at those widths. Styles you set while a smaller size is on only apply at that size and below.</li>
+          <li><strong>Undo / redo</strong> works until you reload the editor. <strong>Code</strong> shows and lets you edit the HTML and the site CSS.</li>
+          <li><strong>Images:</strong> drop an image block, double-click it, then upload a file. It is saved to <code>assets/uploads/</code> in the repository when you publish.</li>
+          <li><strong>Pages:</strong> pick a page in the top bar, or create a new one (for example <code>about.html</code>).</li>
+          <li><strong>Forms</strong> blocks only draw the form. A static site has nowhere to send it, so point the form's action at a form service you trust.</li>
+        </ul>
+        <h3>Saving</h3>
+        <ul>
+          <li><strong>Save draft</strong> stores your work in this browser only. It is not on the website.</li>
+          <li><strong>Revert to live</strong> throws away unpublished changes and loads the live page again.</li>
+          <li><strong>Publish</strong> commits the page, <code>style.css</code> and any new images to GitHub. GitHub Pages usually takes about a minute to show the change.</li>
+          <li>Only the page body and the stylesheet can be changed. The head (title, description, share previews, icons, canonical link) is never touched.</li>
+        </ul>
+        <h3>Create your GitHub token (one time)</h3>
+        <ol>
+          <li>Sign in to GitHub as <strong>FelesWave</strong>, then open <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong> (<code>github.com/settings/personal-access-tokens</code>).</li>
+          <li>Click <strong>Generate new token</strong>. Name it something like <em>Site editor</em> and set an expiry (90 days is a good choice).</li>
+          <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick <code>FelesWave/feleswave.github.io</code>.</li>
+          <li>Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>. Leave everything else alone (Metadata: Read is added automatically).</li>
+          <li>Click <strong>Generate token</strong> and copy it (it starts with <code>github_pat_</code>; GitHub only shows it once).</li>
+          <li>Here, open <strong>Settings</strong>, paste it, and click <strong>Save token</strong>, then <strong>Check token</strong>.</li>
+        </ol>
+        <p class="small">The token never leaves this browser except in requests to <code>api.github.com</code>. Use <strong>Forget token</strong> in Settings to remove it. This editor page is public so that it can run on GitHub Pages, but it can do nothing without a valid token, and it is hidden from search engines and not linked from the site.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="help-settings">Open Settings</button>
+        <button type="button" data-close class="primary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="note">The editor needs JavaScript.</p></noscript>
+  <script src="vendor/grapes.min.js"></script>
+  <script src="vendor/grapesjs-preset-webpage.js"></script>
+  <script src="vendor/grapesjs-blocks-basic.js"></script>
+  <script src="vendor/grapesjs-plugin-forms.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

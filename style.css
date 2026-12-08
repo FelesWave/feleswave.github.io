@@ -189,6 +189,115 @@ footer {
   outline-offset: 3px;
 }
 
+/* Building blocks used by the visual editor at /edit/ */
+.link-button {
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  padding: 0.65rem 1.25rem;
+  border-radius: 4px;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.link-button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.section {
+  width: min(40rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 3rem 0;
+  text-align: left;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.section p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.section a:not(.link-button) {
+  color: var(--accent);
+}
+
+.section ul,
+.section ol {
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cols {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: min(40rem, calc(100% - 3rem));
+  margin: 1.5rem auto;
+}
+
+.spacer {
+  height: 3rem;
+}
+
+.embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.quote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (max-width: 40rem) {
+  .cols,
+  .cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -204,6 +313,7 @@ footer {
 
 @media (forced-colors: active) {
   .links a,
+  .link-button,
   .project-list a {
     border-color: LinkText;
   }
