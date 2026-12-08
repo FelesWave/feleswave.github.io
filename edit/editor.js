@@ -478,6 +478,7 @@
     var inner = wrapper.getInnerHTML ? wrapper.getInnerHTML({ cleanId: true }) : editor.getHtml({ cleanId: true }).replace(/^<body[^>]*>|<\/body>$/g, '');
     inner = await localizeAssets(inner, uploads);
     var body = formatHtml(inner);
+    if (!/<(pre|textarea)\b/i.test(body)) body = body.split('\n').map(function (l) { return l ? '  ' + l : l; }).join('\n');
     if (state.scripts.length) body += '\n' + state.scripts.join('\n');
     var css = formatCss(await localizeAssets(editorCssRaw(), uploads));
     var parts = splitDoc(state.liveSrc);
