@@ -630,7 +630,7 @@
   /* ---------- pages ---------- */
   function newPages() { try { return JSON.parse(lsGet(LS.newPages) || '[]'); } catch (e) { return []; } }
   async function refreshPageList() {
-    var names = ['index.html', '404.html', 'ask/index.html'];
+    var names = ['index.html', '404.html', 'projects/index.html', 'ask/index.html'];
     try {
       var list = await gh(repoPath + '/contents/?ref=' + CFG.branch);
       state.rootDirs = list.filter(function (f) { return f.type === 'dir'; }).map(function (f) { return f.name; });

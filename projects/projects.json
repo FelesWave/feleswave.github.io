@@ -1,0 +1,31 @@
+{
+  "intro": "Things I have built. Each one links to the live version and to its source code.",
+  "categories": [
+    {
+      "name": "Web tools & quizzes",
+      "projects": [
+        {
+          "name": "Methodology Quiz",
+          "description": "A short quiz about how you back up what you believe, and how you say it.",
+          "links": [
+            { "label": "Live", "url": "https://feleswave.github.io/methodology-quiz/" },
+            { "label": "Source", "url": "https://github.com/FelesWave/methodology-quiz" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "This site",
+      "projects": [
+        {
+          "name": "FelesWave website",
+          "description": "This personal site, with an anonymous question form and a visual editor.",
+          "links": [
+            { "label": "Live", "url": "https://feleswave.github.io/" },
+            { "label": "Source", "url": "https://github.com/FelesWave/feleswave.github.io" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ It is a static site with no build step and no tracking. The public pages use no 
 - `favicon.svg`, `favicon.png`, and `apple-touch-icon.png` are the gold Ⓐ on black icons.
 - `og-image.png` is the 1200×630 link preview image.
 - `ask/` is the anonymous "Ask me a question" page (`ask/index.html` and `ask/ask.js`). It sends the question to the linked Google Form.
+- `projects/` is the Projects page (`projects/index.html`), with its project list in `projects/projects.json` and the renderer `projects/projects.js`.
+- `sitemap.xml` lists the public pages for search engines.
 - `robots.txt` keeps search engines out of `/edit/`.
 - `edit/` is the visual editor (see below).
 - `assets/uploads/` holds images added through the editor (created on first upload).
@@ -69,3 +71,51 @@ Then open `http://localhost:8080/`.
 - Questions are limited to 2000 characters. A hidden honeypot field catches simple spam bots, and its contents are never sent.
 - The browser cannot read Google's reply to a cross-origin submission, so the thank-you message means the request left the browser. Check the sheet to be sure.
 - The page is in the visual editor's page list as `ask/index.html`. Avoid publishing it from the editor unless you mean to: the editor rewrites the page's HTML formatting (and can drop attributes it does not understand), which could break the form. Edit `ask/ask.js` by hand.
+
+## Top tabs (Home, Projects)
+
+Every public page (`index.html`, `projects/index.html`, `ask/index.html`, `404.html`) has the same tab bar right after the skip link:
+
+```html
+<nav class="site-tabs" aria-label="Site sections">
+  <a href="/" aria-current="page">Home</a>
+  <a href="/projects/">Projects</a>
+</nav>
+```
+
+- The tab for the page you are on has `aria-current="page"`, which gives it the gold text and gold underline. On `/ask/` and the 404 page no tab is marked.
+- **Add a tab:** add one `<a href="/new-page/">New tab</a>` line inside this `<nav>` on every public page, and put `aria-current="page"` on it only in the new page itself. The styling is the `.site-tabs` block in `style.css`.
+- It is plain HTML, so the visual editor can load and save these pages. If you add a tab in the editor, remember to add it on the other pages too.
+
+## Projects page (`/projects/`)
+
+<https://feleswave.github.io/projects/> lists projects grouped under category headings, as cards with a name, a one-line description, and small "Live" / "Source" tags.
+
+The list lives in **`projects/projects.json`**:
+
+```json
+{
+  "intro": "Short line under the page title.",
+  "categories": [
+    {
+      "name": "Category name",
+      "projects": [
+        {
+          "name": "Project name",
+          "description": "One plain sentence.",
+          "links": [
+            { "label": "Live", "url": "https://..." },
+            { "label": "Source", "url": "https://github.com/..." }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+- **Add a project:** add an object to the `projects` array of the right category in `projects/projects.json`.
+- **Add a category:** add a `{ "name": "...", "projects": [...] }` object to `categories`. The order in the file is the order on the page.
+- The first link is also used as the link on the project name. Links are optional.
+- `projects/index.html` also contains the same list as plain HTML, so the page still works if JavaScript is off or the JSON fails to load. When JavaScript runs, `projects/projects.js` replaces it with the JSON. To keep both in step, copy your change into the static list in `projects/index.html` as well (optional).
+- In the visual editor the page is listed as `projects/index.html`, but the editor shows the static copy and does not edit the JSON. Change the list in the data file.
