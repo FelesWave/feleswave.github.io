@@ -23,7 +23,7 @@ It is a static site with no build step and no tracking. The public pages use no 
 
 - **Substack.** There is no Substack URL yet, so the link is left out. When there is one, find the `Substack:` comment in `index.html` and add the link there.
 - **Projects.** The projects section (`#projects`) lists the Methodology Quiz. Add another `<li>` to `.project-list` for a new project.
-- **Footer year.** The © year is written as 2026. Update it when the year changes.
+- **Footer.** Every public page has the same small CC0 footer (see License below).
 
 ## Visual editor (`/edit/`)
 
@@ -119,3 +119,7 @@ The list lives in **`projects/projects.json`**:
 - The first link is also used as the link on the project name. Links are optional.
 - `projects/index.html` also contains the same list as plain HTML, so the page still works if JavaScript is off or the JSON fails to load. When JavaScript runs, `projects/projects.js` replaces it with the JSON. To keep both in step, copy your change into the static list in `projects/index.html` as well (optional).
 - In the visual editor the page is listed as `projects/index.html`, but the editor shows the static copy and does not edit the JSON. Change the list in the data file.
+
+## License
+
+Everything in this repository is dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/); the full legal code is in `LICENSE`. Credit to FelesWave with a link back is appreciated but not required.

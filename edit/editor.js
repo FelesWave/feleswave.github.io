@@ -539,7 +539,7 @@
       .replace(/(<meta[^>]*property="og:url"[^>]*content=")[^"]*"/i, '$1' + url + '"')
       .replace(/(<meta[^>]*property="og:title"[^>]*content=")[^"]*"/i, '$1' + esc(title) + '"')
       .replace(/(<meta[^>]*name="twitter:title"[^>]*content=")[^"]*"/i, '$1' + esc(title) + '"');
-    var body = '\n<a class="skip" href="#main">Skip to content</a>\n<main id="main">\n<section class="section">\n<h2>' + esc(title) + '</h2>\n<p>Write something here. Double-click to edit.</p>\n<a class="link-button" href="/">Back home</a>\n</section>\n</main>\n<footer>\n<p>Individual First · No aggression, only ascent</p>\n<p class="copyright">© 2026 FelesWave</p>\n</footer>\n';
+    var body = '\n<a class="skip" href="#main">Skip to content</a>\n<main id="main">\n<section class="section">\n<h2>' + esc(title) + '</h2>\n<p>Write something here. Double-click to edit.</p>\n<a class="link-button" href="/">Back home</a>\n</section>\n</main>\n<footer class="site-footer">\n<p>Everything on this site is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>.</p>\n<p>If you use or refer to anything here, I\'d appreciate credit to <a href="https://feleswave.github.io/">FelesWave</a> with a link back. That\'s a request, not a requirement.</p>\n</footer>\n';
     return head + body + '</body>\n</html>\n';
   }
 

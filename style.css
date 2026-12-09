@@ -179,9 +179,27 @@ footer {
   line-height: 1.6;
 }
 
-.copyright {
-  margin-top: 0.25rem;
-  font-size: 0.85rem;
+.site-footer {
+  width: min(40rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+
+.site-footer p + p {
+  margin-top: 0.35rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
 }
 
 :focus-visible {
