@@ -298,6 +298,139 @@ footer {
   }
 }
 
+/* Ask page (/ask/) */
+.ask-page {
+  flex: 1;
+}
+
+.ask {
+  width: min(38rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 2rem;
+  text-align: left;
+}
+
+.ask-back {
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.ask-back a,
+.ask-fallback a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.ask-title {
+  text-align: left;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.ask-note {
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+}
+
+.ask-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ask textarea {
+  display: block;
+  width: 100%;
+  min-height: 11rem;
+  padding: 0.85rem 1rem;
+  background: #111;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.ask textarea:focus {
+  border-color: var(--accent);
+}
+
+.ask textarea[aria-invalid="true"] {
+  border-color: #ff8a80;
+}
+
+.ask-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.ask-error {
+  color: #ff8a80;
+}
+
+.ask-count {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.send-button:hover {
+  filter: brightness(1.1);
+}
+
+.send-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ask-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ask-thanks-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.ask-fallback {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (forced-colors: active) {
+  .send-button {
+    border-color: ButtonText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

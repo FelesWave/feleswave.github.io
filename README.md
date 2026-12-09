@@ -11,6 +11,7 @@ It is a static site with no build step and no tracking. The public pages use no 
 - `style.css` holds the black and gold styling, focus styles, and reduced-motion handling.
 - `favicon.svg`, `favicon.png`, and `apple-touch-icon.png` are the gold Ⓐ on black icons.
 - `og-image.png` is the 1200×630 link preview image.
+- `ask/` is the anonymous "Ask me a question" page (`ask/index.html` and `ask/ask.js`). It sends the question to the linked Google Form.
 - `robots.txt` keeps search engines out of `/edit/`.
 - `edit/` is the visual editor (see below).
 - `assets/uploads/` holds images added through the editor (created on first upload).
@@ -59,3 +60,12 @@ python3 -m http.server 8080
 ```
 
 Then open `http://localhost:8080/`.
+
+## Ask page (`/ask/`)
+
+<https://feleswave.github.io/ask/> lets people send you a question anonymously (no account, no name, no email). The page posts the text to your Google Form (`https://forms.gle/nEVWVjc3dapqXsMB7`), and the responses land in the linked Google Sheet.
+
+- The form question is "What is your question?" and its field ID is `entry.1012017131`. If you ever rebuild the form, update the `action` on the form in `ask/index.html` and `ENDPOINT`/`ENTRY` in `ask/ask.js`, and the textarea's `name`.
+- Questions are limited to 2000 characters. A hidden honeypot field catches simple spam bots, and its contents are never sent.
+- The browser cannot read Google's reply to a cross-origin submission, so the thank-you message means the request left the browser. Check the sheet to be sure.
+- The page is in the visual editor's page list as `ask/index.html`. Avoid publishing it from the editor unless you mean to: the editor rewrites the page's HTML formatting (and can drop attributes it does not understand), which could break the form. Edit `ask/ask.js` by hand.

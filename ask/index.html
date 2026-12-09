@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask me a question · FelesWave</title>
+  <meta name="description" content="Ask FelesWave a question anonymously. No account, no name, no email.">
+  <link rel="canonical" href="https://feleswave.github.io/ask/">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Ask me a question · FelesWave">
+  <meta property="og:description" content="Ask FelesWave a question anonymously. No account, no name, no email.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://feleswave.github.io/ask/">
+  <meta property="og:image" content="https://feleswave.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A gold circled A above the name FelesWave on a black background.">
+  <meta property="og:site_name" content="FelesWave">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ask me a question · FelesWave">
+  <meta name="twitter:description" content="Ask FelesWave a question anonymously. No account, no name, no email.">
+  <meta name="twitter:image" content="https://feleswave.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="A gold circled A above the name FelesWave on a black background.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <main id="main" class="ask-page">
+    <div class="ask">
+      <p class="ask-back"><a href="/">← FelesWave</a></p>
+      <h1 id="ask-heading" class="ask-title" tabindex="-1">Ask me anything</h1>
+      <p class="ask-note">Ask anonymously. No account, no name, no email.</p>
+
+      <form id="ask-form" class="ask-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdlrJAlGCQNmX9Eb0H_0B4-fdniSg-eF7cEAFn2y9R_5a0E2w/formResponse" novalidate>
+        <label for="question" class="ask-label">Your question</label>
+        <textarea id="question" name="entry.1012017131" rows="7" maxlength="2000" required aria-describedby="question-count question-error" placeholder="Type your question here"></textarea>
+        <div class="ask-meta">
+          <p id="question-error" class="ask-error" role="alert"></p>
+          <p id="question-count" class="ask-count"><span id="count-now">0</span> / 2000</p>
+        </div>
+
+        <div class="ask-hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" id="send-btn" class="send-button">Send</button>
+        <p id="send-status" class="sr-only" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="ask-thanks" class="ask-thanks" hidden>
+        <p class="ask-thanks-title" id="thanks-title" tabindex="-1">Thank you. Your question was sent.</p>
+        <p class="ask-note">It was sent anonymously.</p>
+        <button type="button" id="ask-another" class="send-button">Ask another</button>
+      </div>
+
+      <p class="ask-fallback">If sending does not work, <a href="https://forms.gle/nEVWVjc3dapqXsMB7" target="_blank" rel="noopener noreferrer">open the Google Form directly<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+    </div>
+  </main>
+  <footer>
+    <p>Individual First · No aggression, only ascent</p>
+    <p class="copyright">© 2026 FelesWave</p>
+  </footer>
+  <script src="/ask/ask.js"></script>
+</body>
+</html>
